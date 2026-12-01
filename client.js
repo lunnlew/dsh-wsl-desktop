@@ -17,26 +17,57 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const CSS = `
-.dsh-wsl-desktop-footer{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;width:100%;padding:0;
-  border:none;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12px;line-height:1;
-  cursor:pointer;opacity:.85;white-space:nowrap;transition:opacity .12s,background .12s}
-.dsh-wsl-desktop-footer[data-wide=true]{justify-content:flex-start;padding:0 10px}
-.dsh-wsl-desktop-footer:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
-.dsh-wsl-desktop-footer[data-state=running]{opacity:.9}
-.dsh-wsl-desktop-footer:focus-visible{outline:2px solid color-mix(in srgb,currentColor 45%,transparent);outline-offset:2px}
+/* Footer geometry follows the host's shared footer lane contract (the same
+   one the shipped entries use): a 42px labelled row per occupant while the row
+   can hold 112px of label, otherwise a 36x36 icon target; 12px radius, 6px
+   label gap, 9px inline paint inset and 4px between neighbours. The entry
+   styles itself only — the slot owns the surrounding layout. */
+.dsh-wsl-desktop-entry{box-sizing:border-box;display:block;flex:none;width:36px;min-width:36px;margin:4px 2px}
+.dsh-wsl-desktop-entry[data-wide=true]{flex:0 1 auto;width:fit-content;min-width:36px;max-width:100%;height:42px}
+.dsh-wsl-desktop-footer{box-sizing:border-box;display:inline-flex;align-items:center;border:0;background:transparent;
+  color:var(--dsw-alias-label-primary,inherit);font:inherit;cursor:pointer;overflow:hidden}
+.dsh-wsl-desktop-footer[data-wide=true]{width:auto;max-width:100%;min-width:0;height:42px;justify-content:flex-start;
+  gap:var(--dsh-sidebar-label-gap,6px);padding:0 calc(var(--dsh-sidebar-row-padding,12px) - var(--dsh-sidebar-paint-inset,3px));
+  border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent;background-clip:padding-box;
+  border-radius:var(--dsw-radius-md,12px);font-size:14px;line-height:22px;text-align:start}
+.dsh-wsl-desktop-footer[data-wide=false]{width:36px;height:36px;min-height:36px;justify-content:center;gap:0;padding:0;
+  border-radius:var(--dsw-radius-md,12px)}
+.dsh-wsl-desktop-footer .dsh-wsl-footer-icon{flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--dsw-alias-label-secondary,inherit)}
+.dsh-wsl-desktop-footer .dsh-wsl-footer-icon svg{width:18px;height:18px}
+.dsh-wsl-desktop-footer[data-wide=true] .dsh-wsl-footer-icon{flex-basis:16px}
+.dsh-wsl-desktop-footer[data-wide=true] .dsh-wsl-footer-icon svg{width:16px;height:16px}
+.dsh-wsl-desktop-footer .dsh-wsl-footer-label{min-width:0;max-width:170px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+@media (hover:hover){.dsh-wsl-desktop-footer:hover:not(:disabled){
+  background:var(--dsw-alias-interactive-bg-hover,color-mix(in srgb,currentColor 10%,transparent))}}
+.dsh-wsl-desktop-footer:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,color-mix(in srgb,currentColor 45%,transparent));
+  outline-offset:-2px}
 .dsh-wsl-desktop-footer:disabled{opacity:.45;cursor:default}
 .dsh-wsl-desktop-footer[data-state=error]{color:#e5534b}
-.dsh-wsl-desktop-badge{display:inline-flex;align-items:center;gap:7px;height:32px;width:100%;padding:0 10px;
-  font:inherit;font-size:12px;line-height:1;white-space:nowrap;user-select:none;cursor:default;
-  color:color-mix(in srgb,currentColor 58%,transparent)}
-.dsh-wsl-desktop-badge[data-wide=false]{justify-content:center;padding:0}
-.dsh-wsl-desktop-badge .dsh-wsl-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#2ea043;
-  box-shadow:0 0 0 3px color-mix(in srgb,#2ea043 16%,transparent)}
-.dsh-wsl-desktop-badge .dsh-wsl-badge-label{overflow:hidden;text-overflow:ellipsis}
-.dsh-wsl-desktop-footer[data-state=busy]{cursor:progress;opacity:1}
+.dsh-wsl-desktop-footer[data-state=busy]{cursor:progress}
 .dsh-wsl-desktop-footer[data-state=busy] svg{animation:dsh-wsl-spin 1.1s linear infinite;transform-origin:50% 50%}
-.dsh-wsl-desktop-footer .dsh-wsl-ellipsis{opacity:.55;font-size:11px;font-variant-numeric:tabular-nums}
 @keyframes dsh-wsl-spin{to{transform:rotate(360deg)}}
+.dsh-wsl-desktop-entry .dsh-wsl-footer-dot{position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-radius:50%;
+  background:#2ea043;box-shadow:0 0 0 2px color-mix(in srgb,Canvas 70%,transparent)}
+.dsh-wsl-desktop-entry{position:relative}
+.dsh-wsl-desktop-badge{box-sizing:border-box;display:inline-flex;align-items:center;border:0;background:transparent;
+  color:var(--dsw-alias-label-secondary,inherit);font:inherit;overflow:hidden;user-select:none;cursor:default}
+.dsh-wsl-desktop-badge[data-wide=true]{width:auto;max-width:100%;min-width:0;height:42px;justify-content:flex-start;
+  gap:var(--dsh-sidebar-label-gap,6px);padding:0 calc(var(--dsh-sidebar-row-padding,12px) - var(--dsh-sidebar-paint-inset,3px));
+  border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent;background-clip:padding-box;
+  border-radius:var(--dsw-radius-md,12px);font-size:14px;line-height:22px;text-align:start}
+.dsh-wsl-desktop-badge[data-wide=false]{width:36px;height:36px;justify-content:center;gap:0;padding:0;
+  border-radius:var(--dsw-radius-md,12px)}
+.dsh-wsl-desktop-badge .dsh-wsl-footer-icon{flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--dsw-alias-label-secondary,inherit)}
+.dsh-wsl-desktop-badge .dsh-wsl-footer-icon svg{width:18px;height:18px}
+.dsh-wsl-desktop-badge[data-wide=true] .dsh-wsl-footer-icon{flex-basis:16px}
+.dsh-wsl-desktop-badge[data-wide=true] .dsh-wsl-footer-icon svg{width:16px;height:16px}
+.dsh-wsl-desktop-badge .dsh-wsl-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#2ea043;
+  box-shadow:0 0 0 3px color-mix(in srgb,#2ea043 18%,transparent)}
+.dsh-wsl-desktop-badge .dsh-wsl-badge-label{min-width:0;max-width:170px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
 .dsh-wsl-target{position:fixed;z-index:80;width:300px;max-height:60vh;overflow:auto;padding:6px;border-radius:10px;
   border:1px solid color-mix(in srgb,CanvasText 16%,transparent);background:Canvas;color:CanvasText;
   box-shadow:0 12px 32px rgba(0,0,0,.22);font-size:12px}
@@ -295,14 +326,15 @@ window.__ModuleLoader__.load({
         // branch must bring its own copy or the class resolves to no styles.
         return h(React.Fragment, null,
           h('style', null, CSS),
-          h('div', {
-            className: 'dsh-wsl-desktop-badge',
-            'data-wide': wide ? 'true' : 'false',
-            title: '当前窗口是 WSL 副本：DSH Host 运行在 WSL 里；shell 在右侧栏的终端标签',
-          },
-          h(DesktopIcon, { size: 15 }),
-          wide ? h('span', { className: 'dsh-wsl-dot' }) : null,
-          wide ? h('span', { className: 'dsh-wsl-badge-label' }, 'WSL 副本') : null))
+          h('div', { className: 'dsh-wsl-desktop-entry', 'data-wide': wide ? 'true' : 'false' },
+            h('div', {
+              className: 'dsh-wsl-desktop-badge',
+              'data-wide': wide ? 'true' : 'false',
+              title: '当前窗口是 WSL 副本：DSH Host 运行在 WSL 里；shell 在右侧栏的终端标签',
+            },
+            h('span', { className: 'dsh-wsl-footer-icon' }, h(DesktopIcon, { size: wide ? 16 : 18 })),
+            wide ? h('span', { className: 'dsh-wsl-dot' }) : null,
+            wide ? h('span', { className: 'dsh-wsl-badge-label' }, 'WSL 副本') : null)))
       }
 
       const elapsed = startedAt > 0 ? Math.max(0, Math.round((now - startedAt) / 1000)) : 0
@@ -328,10 +360,10 @@ window.__ModuleLoader__.load({
       const label = copy.running
         ? 'WSL 窗口运行中'
         : phase === 'preparing'
-          ? '准备中…'
+          ? '准备中 · ' + String(elapsed) + 's'
           : phase === 'error'
             ? '启动失败'
-            : '从WSL打开'
+            : '从 WSL 打开'
       const title = copy.running
         ? '左键：把已打开的 WSL 窗口带到前台；右键：选择目标发行版'
         : phase === 'preparing'
@@ -378,32 +410,33 @@ window.__ModuleLoader__.load({
 
       return h(React.Fragment, null,
         h('style', null, CSS),
-        h('button', {
-          type: 'button',
-          ref: buttonRef,
-          className: 'dsh-wsl-desktop-footer',
-          'data-wide': wide ? 'true' : 'false',
-          'data-state': buttonState,
-          'aria-haspopup': 'menu',
-          'aria-expanded': menuOpen,
-          title,
-          'aria-label': label + '：' + title,
-          disabled: busy,
-          onClick,
-          onContextMenu: (event) => {
-            event.preventDefault()
-            openMenu()
-          },
-          onKeyDown: (event) => {
-            if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+        h('div', { className: 'dsh-wsl-desktop-entry', 'data-wide': wide ? 'true' : 'false' },
+          h('button', {
+            type: 'button',
+            ref: buttonRef,
+            className: 'dsh-wsl-desktop-footer',
+            'data-wide': wide ? 'true' : 'false',
+            'data-state': buttonState,
+            'aria-haspopup': 'menu',
+            'aria-expanded': menuOpen,
+            title,
+            'aria-label': label + '：' + title,
+            disabled: busy,
+            onClick,
+            onContextMenu: (event) => {
               event.preventDefault()
               openMenu()
-            }
+            },
+            onKeyDown: (event) => {
+              if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+                event.preventDefault()
+                openMenu()
+              }
+            },
           },
-        },
-        h(DesktopIcon, { size: 15 }),
-        wide ? h('span', null, label) : null,
-        phase === 'preparing' && wide ? h('span', { className: 'dsh-wsl-ellipsis' }, String(elapsed) + 's') : null),
+          h('span', { className: 'dsh-wsl-footer-icon' }, h(DesktopIcon, { size: wide ? 16 : 18 })),
+          wide ? h('span', { className: 'dsh-wsl-footer-label' }, label) : null,
+          !wide && copy.running ? h('span', { className: 'dsh-wsl-footer-dot' }) : null)),
         menu)
     }
 

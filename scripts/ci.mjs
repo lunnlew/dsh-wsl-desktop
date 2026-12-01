@@ -34,8 +34,10 @@ function walk(dir, visited = []) {
 const files = walk(root)
 const sources = files.filter((file) => /\.(m?js|cjs)$/.test(file))
 for (const source of sources) {
-  const result = spawnSync(process.execPath, ['--check', source], { encoding: 'utf8' })
-  if (result.status !== 0) fail('syntax: ' + path.relative(root, source) + '\n' + String(result.stderr))
+  // `stdio: 'inherit'` keeps the child's diagnostics on the terminal and works
+  // in sandboxes that refuse piped child stdio.
+  const result = spawnSync(process.execPath, ['--check', source], { stdio: 'inherit' })
+  if (result.status !== 0) fail('syntax: ' + path.relative(root, source))
 }
 if (failures.length === 0) ok(sources.length + ' source files parse')
 

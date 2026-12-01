@@ -1,3 +1,7 @@
 *.tgz
 node_modules/
 .tmp*
+# local dev helpers for reading the packaged DSH app.asar (not part of the plugin)
+asar2.cjs
+asar-read.cjs
+asar-find.cjs

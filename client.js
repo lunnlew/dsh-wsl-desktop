@@ -456,7 +456,8 @@ window.__ModuleLoader__.load({
 .dsh-wsl-doctor-row{display:flex;gap:8px;align-items:baseline}
 .dsh-wsl-doctor-row[data-state=warn]{color:#c69026}
 .dsh-wsl-doctor-row[data-state=fail]{color:#e5534b}
-.dsh-wsl-doctor-name{flex:none;width:64px;opacity:.8}
+.dsh-wsl-doctor-name{flex:none;width:132px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
+.dsh-wsl-doctor-detail{min-width:0;overflow-wrap:anywhere}
 `
 
     const SETTINGS_FIELDS = [
@@ -676,8 +677,8 @@ window.__ModuleLoader__.load({
         reportError === '' ? null : h('p', { className: 'dsh-wsl-settings-note' }, reportError),
         report === null ? null : h('div', { className: 'dsh-wsl-doctor' },
           ...report.map((check) => h('div', { className: 'dsh-wsl-doctor-row', 'data-state': check.state, key: check.name },
-            h('span', { className: 'dsh-wsl-doctor-name' }, check.name),
-            h('span', null, check.detail)))))
+            h('span', { className: 'dsh-wsl-doctor-name', title: check.name }, check.name),
+            h('span', { className: 'dsh-wsl-doctor-detail' }, check.detail)))))
     }
 
     return {
